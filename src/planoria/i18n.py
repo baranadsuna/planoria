@@ -1,0 +1,338 @@
+# -*- coding: utf-8 -*-
+"""
+Planoria - Internationalization (i18n) Module (v2.0.0).
+100% English UI Default with complete Turkish localization.
+Uses clean semantic key names and prevents mangled Qt mnemonics (avoids bare & in titles).
+"""
+
+current_lang = "en"
+
+STRINGS = {
+    "en": {
+        # Header & Brand
+        "app_title": "Planoria",
+        "app_subtitle": "3D Urban & Microclimate Web Studio",
+        "version_badge": "v2.0",
+        "crs_badge": "CRS: EPSG:5253 (TUREF / TM30)",
+        "lang_switch_btn": "TR",
+        "ready_status": "Ready. Select a spatial source to synthesize 3D form.",
+        # Tabs (No bare & to avoid Qt mnemonic mangling)
+        "tab_source": "Source",
+        "tab_rules": "Zoning Rules",
+        "tab_feasibility": "Feasibility KPIs",
+        "tab_export": "Web 3D and Export",
+        # Pre-Flight Status Banners
+        "preflight_ready_strict": "✓ Ready · EPSG:5253 · Strict Real Buildings Mode",
+        "preflight_ready_parametric": "✓ Ready · EPSG:5253 · Parametric Massing Mode",
+        "preflight_no_source": "ℹ Select a GeoPackage or Project Parcel Layer",
+        # Step-Cards Tab 1
+        "step_1_title": "Step 1 · Plan & Terrain Source",
+        "step_2_title": "Step 2 · Real Buildings & Microclimate",
+        "btn_auto_detect": "Auto-Detect Project Layers",
+        "btn_refresh_layers": "Refresh Project Layers",
+        "grp_gpkg_source": "GeoPackage Statutory Data Source",
+        "btn_browse_gpkg": "Browse GeoPackage (*.gpkg)...",
+        "lbl_no_gpkg": "No GeoPackage selected",
+        "lbl_schema_detected": "Detected Schema:",
+        "schema_unknown": "None / Unknown",
+        "grp_layer_source": "Active QGIS Project Layers",
+        "lbl_parcel_layer": "Parcels / Zones Layer:",
+        "lbl_road_layer": "Road Centerlines Layer:",
+        "lbl_func_field": "Land Use / Function Field:",
+        "lbl_dem_raster": "Optional DEM Raster (Elevation):",
+        "lbl_bldg_layer": "Optional Building Footprints Layer:",
+        "lbl_bldg_floor_field": "Optional Floor Count Field:",
+        "lbl_bldg_hint": "When selected, Planoria builds strictly from your real footprints (zero synthetic boxes on empty parcels).",
+        # Collapsible Folds
+        "fold_climate": "Climate Data & Weather Station (Optional)",
+        "fold_online_bldg": "Online Building Extraction (Optional)",
+        "fold_messages": "Messages & Build Log",
+        "btn_clear_log": "Clear Log",
+        # Climate Folds content
+        "lbl_climate_hint": "Rasters to drape on the ground and average per building, e.g. land surface temperature or NDVI.",
+        "lbl_weather_file": "Weather file (.epw / .csv):",
+        "btn_browse_weather": "...",
+        "btn_nearest_station": "Nearest station...",
+        "lbl_wind_dir": "Wind Direction (°):",
+        "lbl_wind_speed": "Wind Speed (m/s):",
+        # Online building extraction fold
+        "chk_fetch_osm": "Fetch Real Buildings (OSM Overpass)",
+        "chk_fetch_sat": "Satellite Roof Extraction Fallback (Esri/Google)",
+        # Tab 2: Zoning Rules
+        "grp_statutory_toggles": "Statutory & Morphological Parameters",
+        "chk_paiy_road_cap": "PAIY Art. 9: Road Width Height Cap",
+        "chk_paiy_setbacks": "PAIY Art. 23: Front (5m) & Side (3m) Setbacks",
+        "chk_legal_envelope": "CityEngine 3D Legal Zoning Envelopes",
+        "chk_skyline_variation": "Skyline Variation & Floor Height Micro-Variance",
+        "chk_mosque_school": "Mosque & School Architectural Synthesis",
+        "chk_road_cross_sections": "3D Road Cross-Sections (Carriageway, Sidewalk, Median)",
+        "grp_density_table": "Statutory Density & Density-FAR Parameters",
+        "tbl_col_category": "Zoning Category",
+        "tbl_col_density": "Density / Tier",
+        "tbl_col_taks": "TAKS (Coverage)",
+        "tbl_col_kaks": "KAKS (FAR)",
+        "tbl_col_floors": "Floors",
+        "tbl_col_floor_h": "Floor H (m)",
+        "tbl_col_roof": "Roof Archetype",
+        "btn_reset_defaults": "Reset Statutory Defaults",
+        "btn_save_preset": "Save Preset...",
+        "btn_load_preset": "Load Preset...",
+        "preset_saved_success": "Scenario preset saved successfully to:",
+        "preset_loaded_success": "Scenario preset loaded successfully from:",
+        "preset_load_error": "Failed to load scenario preset:",
+        "title_save_preset": "Save Scenario Preset",
+        "title_load_preset": "Load Scenario Preset",
+        # Tab 3: Feasibility KPIs
+        "grp_kpi_scorecard": "Modelur / CityEngine & MPYY Ek-2 Live Scorecard",
+        "kpi_parcels": "Total Parcels",
+        "kpi_buildings": "Total Buildings",
+        "kpi_footprint": "Built Footprint (m²)",
+        "kpi_avg_taks": "Avg. TAKS (Coverage)",
+        "kpi_total_gfa": "Total GFA (m²)",
+        "kpi_avg_kaks": "Avg. KAKS (FAR)",
+        "kpi_est_units": "Est. Residential Units",
+        "kpi_est_population": "Est. Plan Population",
+        "kpi_req_parking": "Required Parking Stalls",
+        "kpi_green_per_capita": "Active Green (m²/capita)",
+        "kpi_compliance_badge": "Compliance Status",
+        "kpi_compliant": "COMPLIANT (≥ 10.0 m²/capita MPYY Ek-2 Standard)",
+        "kpi_deficit": "GREEN DEFICIT (< 10.0 m²/capita MPYY Ek-2 Standard)",
+        "btn_calculate_kpis": "Recompute Feasibility Scorecard",
+        # Tab 4: 3D & Export
+        "lbl_studio_features_strip": "✦ Camera & AI Render Studio · Day/Night Atmosphere · Fast/Balanced/Ultra WebGL",
+        "grp_theme_selection": "Architectural Visual Theme & Studio Preset",
+        "lbl_active_theme": "Active Visual Theme:",
+        "lbl_graphics_quality": "Default Web Studio Graphics Quality:",
+        "quality_balanced": "Balanced (Recommended)",
+        "quality_ultra": "Ultra Realistic",
+        "quality_fast": "Fast (Low-Spec PC)",
+        "theme_swiss": "Swiss Architectural Studio",
+        "theme_nordic": "Nordic Minimalist Slate",
+        "theme_clay": "Monochrome Clay & Wood",
+        "theme_neon": "Cyberpunk Neon Night",
+        "theme_eink": "High-Contrast E-Ink",
+        "theme_statutory": "Turkish Statutory Land Use (MPYY)",
+        "grp_actions": "Synthesis, Visualization and Export Actions",
+        "btn_build_and_launch": "Build & Launch Planoria Web Studio",
+        "btn_build_only": "Build Scene Only",
+        "btn_reopen_web_studio": "Reopen Web Studio",
+        "btn_send_to_qgis": "Send Results to QGIS (EPSG:5253 GeoPackage)",
+        "btn_export_cityjson": "Export CityJSON 1.1 (.city.json)",
+        "btn_export_glb": "Export glTF 2.0 Binary (.GLB)",
+        "btn_export_obj": "Export Wavefront 3D (.OBJ / .MTL)",
+        "btn_export_csv": "Export Feasibility Report (.CSV)",
+        "btn_export_analytics_csv": "Export Research Analytics (.CSV)",
+        "btn_export_html": "Export Standalone Portable HTML",
+        # Dialogs & Notifications
+        "msg_ready": "Planoria ready for execution.",
+        "msg_generating": "Synthesizing 3D architectural masses and road networks...",
+        "msg_success": "Synthesis completed successfully.",
+        "msg_error": "An error occurred during synthesis:",
+        "msg_export_success": "File exported successfully to:",
+        "msg_qgis_gpkg_success": "Results exported and loaded into QGIS (EPSG:5253) successfully:\n{path}\nBuildings: {bldg_cnt} | Parcels: {parcel_cnt}",
+        "msg_cityjson_success": "CityJSON 1.1 model exported successfully to:\n{path}",
+        "msg_select_gpkg_first": "Please select a valid GeoPackage or configure project layers.",
+        "title_success": "Planoria - Success",
+        "title_warning": "Planoria - Warning",
+        "title_error": "Planoria - Error",
+        "title_send_to_qgis": "Send Results to QGIS",
+        "title_export_cityjson": "Export CityJSON",
+        # Nearest Weather Stations Dialog
+        "title_nearest_stations": "Nearest weather stations",
+        "lbl_stations_header": "TMYx / WMO weather stations near {lat:.4f}, {lon:.4f}",
+        "btn_ok": "OK",
+        "btn_cancel": "Cancel",
+        "msg_fetching_station": "Fetching weather for station...",
+        # Live Build Progress Dialog
+        "title_progress_dialog": "Building Planoria 3D Scene...",
+        "lbl_progress_elapsed": "Elapsed:",
+        "lbl_progress_starting": "Initializing 3D synthesis pipeline...",
+        # Land-Use Categories
+        "cat_industrial": "Industrial",
+        "cat_agriculture": "Agriculture",
+        "cat_forest": "Forest",
+        "cat_water": "Water",
+        "cat_parking": "Parking",
+        "cat_fuel_station": "Fuel & Service Station",
+        "cat_cemetery": "Cemetery",
+        "cat_technical_infra": "Technical Infrastructure",
+        "cat_square_plaza": "Square / Plaza",
+        "cat_tourism": "Tourism",
+    },
+    "tr": {
+        # Header & Brand
+        "app_title": "Planoria",
+        "app_subtitle": "3B Kentsel ve Mikroklima Web Stüdyosu",
+        "version_badge": "v2.0",
+        "crs_badge": "KBS: EPSG:5253 (TUREF / TM30)",
+        "lang_switch_btn": "EN",
+        "ready_status": "Hazır. 3B form sentezlemek için mekânsal veri kaynağı seçin.",
+        # Tabs
+        "tab_source": "Veri Kaynağı",
+        "tab_rules": "İmar Kuralları",
+        "tab_feasibility": "Fizibilite KPI",
+        "tab_export": "Web 3B ve Dışa Aktarım",
+        # Pre-Flight Status Banners
+        "preflight_ready_strict": "✓ Hazır · EPSG:5253 · Kesin Gerçek Bina Modu",
+        "preflight_ready_parametric": "✓ Hazır · EPSG:5253 · Parametrik Kütle Modu",
+        "preflight_no_source": "ℹ Bir GeoPackage veya Proje Parsel Katmanı Seçin",
+        # Step-Cards Tab 1
+        "step_1_title": "Aşama 1 · İmar Planı ve Arazi Kaynağı",
+        "step_2_title": "Aşama 2 · Gerçek Binalar ve Mikroklima",
+        "btn_auto_detect": "Proje Katmanlarını Otomatik Algıla",
+        "btn_refresh_layers": "Proje Katmanlarını Yenile",
+        "grp_gpkg_source": "GeoPackage İmar Planı Veri Kaynağı",
+        "btn_browse_gpkg": "GeoPackage Seç (*.gpkg)...",
+        "lbl_no_gpkg": "GeoPackage seçilmedi",
+        "lbl_schema_detected": "Algılanan Şema:",
+        "schema_unknown": "Yok / Bilinmiyor",
+        "grp_layer_source": "Aktif QGIS Proje Katmanları",
+        "lbl_parcel_layer": "Parsel / Bölge Katmanı:",
+        "lbl_road_layer": "Yol Orta Aks Katmanı:",
+        "lbl_func_field": "Arazi Kullanım / Fonksiyon Alanı:",
+        "lbl_dem_raster": "İsteğe Bağlı DEM Yükseklik Modeli:",
+        "lbl_bldg_layer": "İsteğe Bağlı Bina Taban Alanı Katmanı:",
+        "lbl_bldg_floor_field": "İsteğe Bağlı Kat Sayısı Alanı:",
+        "lbl_bldg_hint": "Seçildiğinde Planoria yalnızca gerçek bina taban alanlarından üretir (boş parsellerde sentetik kutu üretilmez).",
+        # Collapsible Folds
+        "fold_climate": "İklim Verileri ve Meteoroloji İstasyonu (İsteğe Bağlı)",
+        "fold_online_bldg": "Çevrimiçi Bina Çıkarımı (İsteğe Bağlı)",
+        "fold_messages": "Mesajlar ve Üretim Günlüğü",
+        "btn_clear_log": "Günlüğü Temizle",
+        # Climate Folds content
+        "lbl_climate_hint": "Zemine kaplanacak ve bina başına ortalaması alınacak rasterlar (örn. yüzey sıcaklığı veya NDVI).",
+        "lbl_weather_file": "Hava Durumu Dosyası (.epw / .csv):",
+        "btn_browse_weather": "...",
+        "btn_nearest_station": "En yakın istasyon...",
+        "lbl_wind_dir": "Rüzgar Yönü (°):",
+        "lbl_wind_speed": "Rüzgar Hızı (m/s):",
+        # Online building extraction fold
+        "chk_fetch_osm": "Gerçek Binaları Çek (OSM Overpass)",
+        "chk_fetch_sat": "Uydu Çatı Doku Yedeklemesi (Esri/Google)",
+        # Tab 2: Zoning Rules
+        "grp_statutory_toggles": "Mevzuat ve Morfolojik Parametreler",
+        "chk_paiy_road_cap": "PAİY Madde 9: Yol Genişliği Kat Sınırı",
+        "chk_paiy_setbacks": "PAİY Madde 23: Ön (5m) ve Yan (3m) Çekme Mesafeleri",
+        "chk_legal_envelope": "CityEngine 3B Yasal İmar Zarfı (Envelope)",
+        "chk_skyline_variation": "Silüet Çeşitliliği ve Kat Yüksekliği Mikro-Varyansı",
+        "chk_mosque_school": "Cami ve Okul Tipolojik Sentezi",
+        "chk_road_cross_sections": "3B Yol Kesitleri (Taşıt Yolu, Kaldırım, Refüj)",
+        "grp_density_table": "İmar Yoğunluğu ve Taban/Emsal Parametreleri",
+        "tbl_col_category": "İmar Fonksiyonu",
+        "tbl_col_density": "Yoğunluk Kademesi",
+        "tbl_col_taks": "TAKS",
+        "tbl_col_kaks": "KAKS (Emsal)",
+        "tbl_col_floors": "Kat Sayısı",
+        "tbl_col_floor_h": "Kat Yük. (m)",
+        "tbl_col_roof": "Çatı Tipi",
+        "btn_reset_defaults": "Mevzuat Varsayılanlarına Sıfırla",
+        "btn_save_preset": "Ön Ayar Kaydet...",
+        "btn_load_preset": "Ön Ayar Yükle...",
+        "preset_saved_success": "Senaryo ön ayarı başarıyla kaydedildi:",
+        "preset_loaded_success": "Senaryo ön ayarı başarıyla yüklendi:",
+        "preset_load_error": "Senaryo ön ayarı yüklenemedi:",
+        "title_save_preset": "Senaryo Ön Ayarını Kaydet",
+        "title_load_preset": "Senaryo Ön Ayarını Yükle",
+        # Tab 3: Feasibility KPIs
+        "grp_kpi_scorecard": "Modelur / CityEngine ve MPYY Ek-2 Canlı Karnesi",
+        "kpi_parcels": "Toplam Parsel",
+        "kpi_buildings": "Toplam Yapı",
+        "kpi_footprint": "Yapı Taban Alanı (m²)",
+        "kpi_avg_taks": "Ortalama TAKS",
+        "kpi_total_gfa": "Toplam İnşaat Alanı (m²)",
+        "kpi_avg_kaks": "Ortalama KAKS",
+        "kpi_est_units": "Tahmini Konut Sayısı",
+        "kpi_est_population": "Tahmini Plan Nüfusu",
+        "kpi_req_parking": "Gereken Otopark Sayısı",
+        "kpi_green_per_capita": "Aktif Yeşil Alan (m²/kişi)",
+        "kpi_compliance_badge": "Mevzuat Uygunluk Durumu",
+        "kpi_compliant": "UYGUN (≥ 10.0 m²/kişi MPYY Ek-2 Standardı)",
+        "kpi_deficit": "YEŞİL AÇIĞI (< 10.0 m²/kişi MPYY Ek-2 Standardı)",
+        "btn_calculate_kpis": "Fizibilite Karnesini Yeniden Hesapla",
+        # Tab 4: 3D & Export
+        "lbl_studio_features_strip": "✦ Kamera ve Yapay Zekâ Render Stüdyosu · Gece/Gündüz Atmosferi · Hızlı/Dengeli/Ultra WebGL",
+        "grp_theme_selection": "Mimari Görsel Tema ve Stüdyo Ayarı",
+        "lbl_active_theme": "Aktif Görsel Tema:",
+        "lbl_graphics_quality": "Varsayılan Web Stüdyo Grafik Kalitesi:",
+        "quality_balanced": "Dengeli (Önerilen)",
+        "quality_ultra": "Ultra Gerçekçi",
+        "quality_fast": "Hızlı (Düşük Donanım)",
+        "theme_swiss": "İsviçre Mimarlık Stüdyosu",
+        "theme_nordic": "Nordik Minimalist Kayrak",
+        "theme_clay": "Monokrom Kil ve Ahşap",
+        "theme_neon": "Siberpunk Gece Işıkları",
+        "theme_eink": "Yüksek Kontrastlı E-Mürekkep",
+        "theme_statutory": "Türkiye Mevzuatı Arazi Kullanımı (MPYY)",
+        "grp_actions": "Sentez, Görselleştirme ve Dışa Aktarım İşlemleri",
+        "btn_build_and_launch": "Planoria Web Stüdyosunu Üret ve Başlat",
+        "btn_build_only": "Yalnızca Sahneyi Üret",
+        "btn_reopen_web_studio": "Web Stüdyosunu Yeniden Aç",
+        "btn_send_to_qgis": "Sonuçları QGIS'e Aktar (EPSG:5253 GeoPackage)",
+        "btn_export_cityjson": "CityJSON 1.1 Dışa Aktar (.city.json)",
+        "btn_export_glb": "glTF 2.0 İkili Dışa Aktar (.GLB)",
+        "btn_export_obj": "Wavefront 3B Dışa Aktar (.OBJ / .MTL)",
+        "btn_export_csv": "Fizibilite Raporu Dışa Aktar (.CSV)",
+        "btn_export_analytics_csv": "Araştırma Analitiklerini Dışa Aktar (.CSV)",
+        "btn_export_html": "Tek Dosya Taşınabilir HTML Çıkar",
+        # Dialogs & Notifications
+        "msg_ready": "Planoria çalışmaya hazır.",
+        "msg_generating": "3B mimari kütleler ve yol ağı sentezleniyor...",
+        "msg_success": "Sentez başarıyla tamamlandı.",
+        "msg_error": "Sentez sırasında bir hata oluştu:",
+        "msg_export_success": "Dosya başarıyla dışa aktarıldı:",
+        "msg_qgis_gpkg_success": "Sonuçlar dışa aktarıldı ve başarıyla QGIS'e (EPSG:5253) yüklendi:\n{path}\nBinalar: {bldg_cnt} | Parseller: {parcel_cnt}",
+        "msg_cityjson_success": "CityJSON 1.1 modeli başarıyla dışa aktarıldı:\n{path}",
+        "msg_select_gpkg_first": "Lütfen geçerli bir GeoPackage seçin veya proje katmanlarını ayarlayın.",
+        "title_success": "Planoria - Başarılı",
+        "title_warning": "Planoria - Uyarı",
+        "title_error": "Planoria - Hata",
+        "title_send_to_qgis": "Sonuçları QGIS'e Aktar",
+        "title_export_cityjson": "CityJSON Dışa Aktar",
+        # Nearest Weather Stations Dialog
+        "title_nearest_stations": "En yakın meteoroloji istasyonları",
+        "lbl_stations_header": "{lat:.4f}, {lon:.4f} yakınındaki TMYx / WMO meteoroloji istasyonları",
+        "btn_ok": "Tamam",
+        "btn_cancel": "İptal",
+        "msg_fetching_station": "İstasyon hava durumu verisi alınıyor...",
+        # Live Build Progress Dialog
+        "title_progress_dialog": "Planoria 3B Sahnesi Üretiliyor...",
+        "lbl_progress_elapsed": "Geçen Süre:",
+        "lbl_progress_starting": "3B sentez hattı başlatılıyor...",
+        # Land-Use Categories
+        "cat_industrial": "Sanayi ve Depolama",
+        "cat_agriculture": "Tarım",
+        "cat_forest": "Orman",
+        "cat_water": "Su Yüzeyi",
+        "cat_parking": "Otopark",
+        "cat_fuel_station": "Akaryakıt ve Servis İstasyonu",
+        "cat_cemetery": "Mezarlık",
+        "cat_technical_infra": "Teknik Altyapı",
+        "cat_square_plaza": "Meydan",
+        "cat_tourism": "Turizm",
+    },
+}
+
+
+def get_language() -> str:
+    """Returns the current active UI language ('en' or 'tr')."""
+    return current_lang
+
+
+def set_language(lang: str) -> None:
+    """Sets the active UI language to 'en' or 'tr'."""
+    global current_lang
+    if lang.lower() in ("tr", "turkish"):
+        current_lang = "tr"
+    else:
+        current_lang = "en"
+
+
+def tr(key: str, default: str = "") -> str:
+    """Translates a key into the currently active language."""
+    table = STRINGS.get(current_lang, STRINGS["en"])
+    if key in table:
+        return table[key]
+    fallback_table = STRINGS["en"]
+    if key in fallback_table:
+        return fallback_table[key]
+    return default if default else key

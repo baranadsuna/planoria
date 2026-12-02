@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planoria 3D Studio - Architectural & AI Visualization Engine</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="dark">
+  <!-- Planoria 3D Studio - Luxury Swiss Architectural Splash Overlay -->
+  <div id="loading-overlay">
+    <div class="loading-card">
+      <div class="loading-logo">
+        <svg viewBox="0 0 28 28" width="64" height="64" fill="none">
+          <polygon points="14,24 2,17 14,10 26,17" fill="#0f172a" opacity="0.8"/>
+          <!-- Back Left Tower (Indigo / Slate) -->
+          <polygon points="7,14 11,11.5 11,4 7,6.5" fill="#3b82f6"/>
+          <polygon points="11,11.5 15,14 15,6.5 11,4" fill="#60a5fa"/>
+          <polygon points="7,6.5 11,4 15,6.5 11,9" fill="#93c5fd"/>
+          <!-- Center Tall Tower (Emerald / Teal) -->
+          <polygon points="10,18 14,15.5 14,3 10,5.5" fill="#0f766e"/>
+          <polygon points="14,15.5 18,18 18,5.5 14,3" fill="#10b981"/>
+          <polygon points="10,5.5 14,3 18,5.5 14,8" fill="#34d399"/>
+          <!-- Front Right Stepped Tower (Amber / Terracotta) -->
+          <polygon points="13,21 17,18.5 17,9 13,11.5" fill="#d97706"/>
+          <polygon points="17,18.5 21,21 21,11.5 17,9" fill="#f59e0b"/>
+          <polygon points="13,11.5 17,9 21,11.5 17,14" fill="#fbbf24"/>
+        </svg>
+      </div>
+      <div class="loading-title">Planoria 3D Studio</div>
+      <div class="loading-subtitle">Generative Urban Morphology, Microclimate &amp; AI Render Studio</div>
+      <div class="loading-bar-track">
+        <div id="loading-bar-fill"></div>
+      </div>
+      <div class="loading-meta">
+        <span id="loading-stage">Initializing Swiss Architectural Viewport...</span>
+        <span id="loading-pct">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="viewport-container">
+    <canvas id="webgl-canvas"></canvas>
+  </div>
+
+  <div id="hud-overlay">
+    <!-- TOP BAR -->
+    <header id="top-bar" class="hud-interactive">
+      <div class="brand-section">
+        <div class="brand-logo" style="background:transparent;padding:0;">
+          <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+            <polygon points="14,24 2,17 14,10 26,17" fill="#1e293b" opacity="0.6"/>
+            <polygon points="7,14 11,11.5 11,4 7,6.5" fill="#3b82f6"/>
+            <polygon points="11,11.5 15,14 15,6.5 11,4" fill="#60a5fa"/>
+            <polygon points="7,6.5 11,4 15,6.5 11,9" fill="#93c5fd"/>
+            <polygon points="10,18 14,15.5 14,3 10,5.5" fill="#0f766e"/>
+            <polygon points="14,15.5 18,18 18,5.5 14,3" fill="#10b981"/>
+            <polygon points="10,5.5 14,3 18,5.5 14,8" fill="#34d399"/>
+            <polygon points="13,21 17,18.5 17,9 13,11.5" fill="#d97706"/>
+            <polygon points="17,18.5 21,21 21,11.5 17,9" fill="#f59e0b"/>
+            <polygon points="13,11.5 17,9 21,11.5 17,14" fill="#fbbf24"/>
+          </svg>
+        </div>
+        <div class="brand-title">Planoria 3D Studio</div>
+        <div class="brand-version">v2.2.0</div>
+      </div>
+
+      <!-- Segmented Graphics Quality & Sky Atmosphere Controls -->
+      <div class="segmented-control-group">
+        <div class="quality-pills" id="quality-pills" title="Graphics & Shadow Quality Preset">
+          <button type="button" class="pill-btn-sm" data-quality="fast" id="quality-fast">Fast</button>
+          <button type="button" class="pill-btn-sm active" data-quality="balanced" id="quality-balanced">Balanced</button>
+          <button type="button" class="pill-btn-sm" data-quality="ultra" id="quality-ultra">Ultra</button>
+        </div>
+        <div class="atmo-pills" id="atmo-pills" title="Atmospheric Environment Preset">
+          <button type="button" class="pill-btn-sm active" data-atmo="day" id="atmo-day">☀️ Day</button>
+          <button type="button" class="pill-btn-sm" data-atmo="golden" id="atmo-golden">🌅 Golden</button>
+          <button type="button" class="pill-btn-sm" data-atmo="night" id="atmo-night">🌙 Night</button>
+        </div>
+      </div>
+
+      <!-- Live Display Mode & Research Analysis Switchers -->
+      <div class="mode-pills">
+        <button class="pill-btn active" data-mode="realistic" id="mode-realistic">Realistic</button>
+        <button class="pill-btn" data-mode="zoning" id="mode-zoning">Functions (MPYY)</button>
+        <button class="pill-btn" data-mode="height_heatmap" id="mode-heatmap">Heatmap</button>
+        <button class="pill-btn" data-mode="monochrome" id="mode-monochrome">Monochrome</button>
+        <button class="pill-btn pill-research" data-mode="uhi" id="mode-uhi" title="Urban Heat Island Vulnerability Index">🔥 UHI</button>
+        <button class="pill-btn pill-research" data-mode="wind" id="mode-wind" title="Wind Blockage & Streamlines">💨 Wind</button>
+        <button class="pill-btn pill-research" data-mode="viewshed" id="mode-viewshed" title="3D Viewshed & Sky View Factor">👁 Viewshed</button>
+        <button class="pill-btn pill-research" data-mode="height_gradient" id="mode-height-grad" title="Height Transition & Variance Gradient">📈 Height Δ</button>
+      </div>
+
+      <!-- Action Toggles -->
+      <div class="action-toggles">
+        <button type="button" class="btn-toggle btn-camera-studio-cta" id="btn-camera-studio" title="Open Camera Studio Viewfinder & AI Render Mode">
+          <span class="icon">📷</span>
+          <span class="label" id="lbl-camera-studio">Camera / AI</span>
+        </button>
+        <button type="button" class="btn-toggle" id="btn-fit-view" title="Fit Camera to Plan Bounds">
+          <span class="icon">🎯</span>
+          <span class="label" id="lbl-fit-plan">Fit Plan</span>
+        </button>
+        <button type="button" class="btn-toggle" id="btn-sun-panel" title="Astronomical Sun & Environmental Screening">
+          <span class="icon">☀️</span>
+          <span class="label" id="lbl-btn-sun-panel">Sun &amp; Env</span>
+        </button>
+        <button type="button" class="btn-toggle" id="btn-measure-tool" title="Interactive 3D Measurement Ruler">
+          <span class="icon">📏</span>
+          <span class="label" id="lbl-btn-measure">Measure</span>
+        </button>
+        <button type="button" class="btn-toggle" id="btn-envelopes" title="Toggle CityEngine Legal Zoning Envelopes" aria-pressed="false">
+          <span class="icon">⬡</span>
+          <span class="label" id="lbl-envelopes">Envelopes</span>
+        </button>
+        <button type="button" class="btn-toggle" id="btn-traffic" title="Toggle Living Traffic Simulation (0x / 1x / 2x / 5x / 10x)">
+          <span class="icon">🚗</span>
+          <span class="label" id="lbl-traffic">Traffic: 2x</span>
+        </button>
+      </div>
+
+      <!-- Right Header Actions -->
+      <div class="header-actions">
+        <!-- 6 Themes Switcher (Synced with themes.py) -->
+        <select id="theme-select" class="theme-select" title="Active Architectural Theme">
+          <option value="swiss_architectural">Swiss Architectural Maquette</option>
+          <option value="obsidian_studio">Obsidian CAD Studio</option>
+          <option value="nordic_blueprint">Nordic Blueprint</option>
+          <option value="editorial_paper">Editorial Sandstone &amp; Paper</option>
+          <option value="mediterranean_atlas">Mediterranean Sun &amp; Terracotta</option>
+          <option value="monochrome_maquette">Monochrome Foamcore Maquette</option>
+        </select>
+
+        <!-- Analytics Drawer Toggle -->
+        <button type="button" class="btn-icon" id="btn-analytics-drawer" title="Toggle Microclimate & Morphology Analytics Drawer">
+          📈 <span class="label" id="lbl-analytics-btn">Analytics</span>
+        </button>
+
+        <!-- KPI Drawer Toggle -->
+        <button type="button" class="btn-icon" id="btn-kpi-drawer" title="Toggle Feasibility KPIs & MPYY Ek-2 Analysis">
+          📊 <span class="label" id="lbl-kpi-btn">KPIs</span>
+        </button>
+
+        <!-- 1-Click EN/TR Language Switcher -->
+        <button type="button" class="btn-icon" id="btn-lang" title="Toggle Language (EN / TR)">
+          EN
+        </button>
+      </div>
+    </header>
+
+    <!-- ASTRONOMICAL SUN & ENVIRONMENTAL SCREENING POPOVER -->
+    <div id="sun-panel" class="sun-panel hud-interactive" style="display: none;">
+      <div class="sun-panel-header">
+        <span class="sun-panel-title" id="lbl-sun-panel-title">☀️ Sun &amp; Environmental Screening</span>
+        <button type="button" class="btn-icon" id="btn-close-sun" title="Close Sun Panel">✕</button>
+      </div>
+      <div class="sun-panel-content">
+        <div class="sun-control-group">
+          <div class="sun-slider-header">
+            <span class="sun-slider-label" id="lbl-sun-time-label">Time of Day:</span>
+            <span class="sun-slider-value" id="lbl-sun-time">13:30</span>
+          </div>
+          <input type="range" id="rng-sun-hour" class="sun-slider" min="6.0" max="23.5" step="0.25" value="13.5">
+        </div>
+        <div class="sun-control-group">
+          <span class="sun-slider-label" id="lbl-season-label">Season Preset:</span>
+          <div class="season-presets">
+            <button type="button" class="btn-season active" id="btn-season-jun" data-decl="23.44">Jun 21</button>
+            <button type="button" class="btn-season" id="btn-season-mar" data-decl="0.0">Mar 21</button>
+            <button type="button" class="btn-season" id="btn-season-dec" data-decl="-23.44">Dec 21</button>
+          </div>
+        </div>
+        <div class="sun-control-group">
+          <div class="sun-slider-header">
+            <span class="sun-slider-label" id="lbl-flood-label">Flood Screening:</span>
+            <span class="sun-slider-value" id="lbl-flood-val">0.0 m</span>
+          </div>
+          <input type="range" id="rng-flood-level" class="sun-slider" min="0.0" max="15.0" step="0.5" value="0.0">
+        </div>
+        <div class="sun-control-group" style="margin-bottom: 0;">
+          <button type="button" class="btn-solar-exposure" id="mode-solar" data-mode="solar">
+            ☀️ <span id="lbl-solar-mode-text">Show Solar Hours Map</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE 3D MEASUREMENT RULER HUD -->
+    <div id="measure-hud" class="measure-hud hud-interactive" style="display: none;">
+      <span class="measure-icon">📏</span>
+      <span id="measure-text" class="measure-text">Click 1st point on 3D scene...</span>
+      <button type="button" class="btn-measure-clear" id="btn-measure-clear">Clear</button>
+    </div>
+
+    <!-- MIDDLE FLOATING PANELS -->
+    <div id="mid-section">
+      <!-- Left Panel: Layers & Solo/Ghost -->
+      <aside id="left-panel" class="hud-panel">
+        <div class="panel-header">
+          <span class="panel-title" id="lbl-layers-title">Layers & Visibility</span>
+          <button class="btn-icon" id="btn-collapse-left" title="Collapse Panel">◀</button>
+        </div>
+        <div class="panel-content" id="layers-list">
+          <!-- Dynamically populated layers -->
+        </div>
+      </aside>
+
+      <!-- Feasibility KPI Drawer -->
+      <div id="kpi-drawer">
+        <div class="kpi-header">
+          <div class="kpi-title" id="lbl-kpi-title">Urban Feasibility & MPYY Ek-2</div>
+          <button class="btn-icon" id="btn-close-kpi">✕</button>
+        </div>
+        <div class="kpi-grid" id="kpi-grid">
+          <!-- Dynamically populated KPI cards -->
+        </div>
+        <div id="kpi-compliance-container">
+          <!-- MPYY Ek-2 Compliance Alert -->
+        </div>
+      </div>
+
+      <!-- Microclimate & Morphology Research Analytics Drawer -->
+      <div id="analytics-drawer">
+        <div class="kpi-header">
+          <div class="kpi-title" id="lbl-analytics-title">Microclimate & Urban Morphology</div>
+          <button class="btn-icon" id="btn-close-analytics">✕</button>
+        </div>
+        <div class="analytics-badges" id="analytics-badges">
+          <!-- Live Weather source & Prevailing Wind badge -->
+        </div>
+        <div class="analytics-grid" id="analytics-grid">
+          <!-- Dynamically populated Analytics cards -->
+        </div>
+        <div class="skyline-container">
+          <div class="skyline-header">
+            <span class="skyline-title">Skyline Elevation Profile</span>
+            <span class="skyline-sub" id="skyline-sub">24-Slice Cross-Section (m)</span>
+          </div>
+          <div id="skyline-chart-svg"></div>
+        </div>
+        <div class="analytics-actions">
+          <button type="button" class="btn-cta" id="btn-export-analytics-csv">
+            📥 Export Research CSV
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Panel: Feature Inspector -->
+      <aside id="right-panel" class="hud-panel">
+        <div class="panel-header">
+          <span class="panel-title" id="lbl-inspector-title">Feature Inspector</span>
+          <button class="btn-icon" id="btn-collapse-right" title="Collapse Panel">▶</button>
+        </div>
+        <div class="panel-content" id="inspector-content">
+          <div class="inspector-empty" id="lbl-inspector-empty">
+            Double-click or click on any building, parcel, or road segment to inspect statutory zoning parameters.
+          </div>
+          <div id="inspector-details" style="display: none;">
+            <!-- Dynamically populated inspector table -->
+          </div>
+          <div class="svg-cross-section" id="inspector-svg-container" style="display: none;">
+            <!-- SVG Cross-section -->
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- AVATAR LOCOMOTION TOOLBAR (Visible ONLY in Avatar Mode) -->
+    <div id="avatar-bar" class="hud-interactive" style="display: none;">
+      <div class="avatar-controls-group">
+        <button type="button" class="btn-avatar active" id="btn-avatar-walk" title="Normal Walking Speed (4.5 m/s)">Walk</button>
+        <button type="button" class="btn-avatar" id="btn-avatar-sprint" title="Sprint Speed (Shift, 9.8 m/s)">Sprint (Shift)</button>
+        <button type="button" class="btn-avatar" id="btn-avatar-bike" title="Ride Bicycle (B Key, 16.0 m/s)">🚲 Bike (B)</button>
+        <button type="button" class="btn-avatar" id="btn-avatar-view" title="Toggle 1st / 3rd Person View (V Key)">1st/3rd (V)</button>
+        <button type="button" class="btn-avatar" id="btn-avatar-jump" title="Jump (Spacebar)">Jump (Space)</button>
+      </div>
+      <span id="avatar-telemetry" class="avatar-telemetry">0.0% · 0.0 km/h</span>
+    </div>
+
+    <!-- LIVE 2D PLAN MINIMAP (Visible ONLY in Avatar Mode, Bottom-Right) -->
+    <div id="avatar-minimap-card" class="hud-interactive" style="display: none;">
+      <div class="minimap-header">
+        <span class="minimap-title" id="lbl-minimap-title">🗺️ Plan Minimap</span>
+        <span class="minimap-badge">EPSG:5253</span>
+      </div>
+      <div class="minimap-canvas-wrapper">
+        <canvas id="minimap-canvas" width="180" height="180"></canvas>
+      </div>
+      <div class="minimap-footer">
+        <span id="minimap-coords-e">E: 500000.0</span>
+        <span id="minimap-coords-n">N: 4200000.0</span>
+      </div>
+    </div>
+
+    <!-- BOTTOM BAR: Camera, Drone & Recording Controls -->
+    <footer id="bottom-bar" class="hud-interactive">
+      <!-- Navigation Modes -->
+      <div class="nav-modes">
+        <button class="btn-nav active" id="nav-orbit">
+          <span>🔄</span> <span id="lbl-orbit">Orbit</span>
+        </button>
+        <button class="btn-nav" id="nav-avatar">
+          <span>🚶</span> <span id="lbl-avatar">Avatar (WASD)</span>
+        </button>
+        <button class="btn-nav" id="nav-drone">
+          <span>🚁</span> <span id="lbl-drone">Drone Tour</span>
+        </button>
+      </div>
+
+      <!-- Drone Tour Flight Controls -->
+      <div class="drone-controls" id="drone-controls-group">
+        <select id="tour-select" class="tour-select">
+          <option value="hero">Orbital Hero Sweep</option>
+          <option value="avenue">Main Avenue Fly-Through</option>
+          <option value="skyline">Ascending Skyline Reveal</option>
+        </select>
+        <button class="btn-drone-play" id="btn-drone-play">▶ Play Tour</button>
+        <div class="tour-timeline">
+          <div class="tour-progress" id="tour-progress-bar"></div>
+        </div>
+      </div>
+
+      <!-- Export Studio (60 FPS Video & Snapshot) -->
+      <div class="record-studio">
+        <button class="btn-snapshot btn-camera-dock-cta" id="btn-camera-dock" title="Open Camera Studio & AI Photorealistic Render">
+          📷 <span id="lbl-camera-dock">AI Render Studio</span>
+        </button>
+        <button class="btn-snapshot" id="btn-snapshot" title="Capture High-Res Image (PNG)">
+          📸 <span id="lbl-snapshot">Snapshot</span>
+        </button>
+        <button class="btn-snapshot" id="btn-print-sheet" title="Export Presentation Print-Sheet (PNG)">
+          📑 <span id="lbl-print-sheet">Sheet PNG</span>
+        </button>
+        <button class="btn-record" id="btn-record" title="Record 60 FPS WebM Video">
+          ⏺ <span id="lbl-record">Record 60 FPS</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- CAMERA STUDIO VIEWFINDER HUD OVERLAY -->
+  <div id="viewfinder-overlay" style="display: none;">
+    <!-- Rule-of-Thirds Composition Grid -->
+    <div class="viewfinder-grid">
+      <div class="grid-line grid-v1"></div>
+      <div class="grid-line grid-v2"></div>
+      <div class="grid-line grid-h1"></div>
+      <div class="grid-line grid-h2"></div>
+      <div class="viewfinder-crosshair"></div>
+    </div>
+
+    <!-- Viewfinder Top Bar -->
+    <div class="viewfinder-hud-top hud-interactive">
+      <div class="vf-badge"><span class="rec-dot"></span> <span id="lbl-vf-title">CAMERA STUDIO</span></div>
+      
+      <div class="vf-control-group">
+        <label id="lbl-vf-focal">Focal Lens:</label>
+        <div class="vf-pills" id="vf-focal-pills">
+          <button type="button" class="vf-pill" data-focal="24" data-fov="84">24mm Wide</button>
+          <button type="button" class="vf-pill" data-focal="35" data-fov="63">35mm Street</button>
+          <button type="button" class="vf-pill active" data-focal="50" data-fov="47">50mm Normal</button>
+          <button type="button" class="vf-pill" data-focal="85" data-fov="28">85mm Tele</button>
+        </div>
+      </div>
+
+      <div class="vf-control-group">
+        <label id="lbl-vf-res">Resolution:</label>
+        <select id="vf-resolution-select" class="vf-select">
+          <option value="1080p">1080p Standard (1920×1080)</option>
+          <option value="2k" selected>2K High (2560×1440)</option>
+          <option value="4k">4K Ultra (3840×2160)</option>
+        </select>
+      </div>
+
+      <div class="vf-control-group">
+        <label id="lbl-vf-mood">Atmosphere:</label>
+        <select id="vf-mood-select" class="vf-select">
+          <option value="day" selected>☀️ Daylight</option>
+          <option value="golden">🌅 Golden Hour</option>
+          <option value="overcast">☁️ Overcast</option>
+          <option value="night">🌙 Night Glow</option>
+        </select>
+      </div>
+
+      <button type="button" class="btn-vf-close" id="btn-viewfinder-close" title="Exit Viewfinder">✕</button>
+    </div>
+
+    <!-- Big Glowing Shutter Button (Bottom-Center) -->
+    <div class="viewfinder-hud-bottom hud-interactive">
+      <button type="button" class="btn-vf-shutter" id="btn-viewfinder-shutter">
+        <span class="shutter-icon">📸</span>
+        <span class="shutter-label" id="lbl-vf-shutter">Capture &amp; Render</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- RENDER STUDIO RESULT MODAL (High-Class Architectural Presentation) -->
+  <div id="render-result-modal" class="render-modal-backdrop" style="display: none;">
+    <div class="render-modal-card hud-interactive">
+      <div class="render-modal-header">
+        <div class="rm-header-left">
+          <span class="rm-title" id="lbl-rm-title">✨ Camera Studio &amp; AI Photorealistic Render</span>
+          <span class="rm-subtitle" id="lbl-rm-subtitle">Architectural Presentation &amp; Multi-Engine Visualization</span>
+        </div>
+        <button type="button" class="btn-icon" id="btn-close-render-modal">✕</button>
+      </div>
+
+      <div class="render-modal-body">
+        <!-- Before / After Draggable Split Comparison Slider -->
+        <div class="comparison-stage" id="comparison-stage">
+          <div class="compare-wrapper" id="compare-wrapper">
+            <img id="compare-before" class="compare-img compare-img-before" alt="Original 3D Viewport">
+            <div class="compare-after-container" id="compare-after-container">
+              <img id="compare-after" class="compare-img compare-img-after" alt="Studio Enhanced / AI Render">
+            </div>
+            <div class="compare-divider" id="compare-divider">
+              <div class="compare-handle"><span>◂▸</span></div>
+            </div>
+            <div class="compare-badge compare-badge-before" id="lbl-badge-before">3D Viewport</div>
+            <div class="compare-badge compare-badge-after" id="lbl-badge-after">Studio Enhanced</div>
+          </div>
+        </div>
+
+        <!-- Controls & AI Engine Section -->
+        <div class="render-modal-sidebar">
+          <div class="rm-section rm-primary-cta-section">
+            <div class="ai-free-pill" id="lbl-free-ai-pill">⚡ Built-in Free AI (1-Click, No API Key Required)</div>
+            <button type="button" class="btn-ai-render-cta" id="btn-trigger-ai-render">
+              ✨ <span id="lbl-btn-ai-render">AI Photorealize Render</span>
+            </button>
+            <div id="ai-render-status" class="ai-render-status" style="display: none;"></div>
+          </div>
+
+          <div class="rm-section">
+            <div class="rm-section-title" id="lbl-rm-enhancer-title">Studio Post-Production</div>
+            <div class="rm-enhancer-buttons">
+              <button type="button" class="btn-studio-action active" id="btn-apply-enhancer">
+                🎨 <span id="lbl-btn-enhancer">Offline Studio Enhancer (Instant)</span>
+              </button>
+              <button type="button" class="btn-studio-action" id="btn-show-original">
+                🔄 <span id="lbl-btn-orig">Show Original Viewport</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="rm-section">
+            <div class="rm-section-header-row">
+              <button type="button" class="btn-text-toggle" id="btn-toggle-ai-settings">⚙️ <span id="lbl-ai-settings-toggle">Advanced AI Engine ▸</span></button>
+            </div>
+
+            <!-- Collapsible AI Engine Settings -->
+            <div id="ai-settings-panel" class="ai-settings-panel" style="display: none;">
+              <div class="ai-setting-row">
+                <label id="lbl-ai-provider">AI Provider:</label>
+                <select id="ai-provider-select" class="ai-select">
+                  <option value="pollinations" selected>Built-in Free AI (Flux - No API Key)</option>
+                  <option value="local_sd">Local SDXL / Forge (http://127.0.0.1:7860)</option>
+                  <option value="comfyui">Local ComfyUI (http://127.0.0.1:8188)</option>
+                  <option value="gemini">Google Gemini Imagen REST API</option>
+                  <option value="openai">OpenAI DALL-E 3 REST API</option>
+                </select>
+              </div>
+              <div class="ai-prompt-box">
+                <label id="lbl-ai-prompt">Scene-Grounded Visualization Prompt:</label>
+                <textarea id="ai-prompt-text" rows="3" class="ai-textarea" spellcheck="false"></textarea>
+                <label id="lbl-ai-neg-prompt">Negative Prompt:</label>
+                <input type="text" id="ai-neg-prompt-text" class="ai-input" value="blurry, distorted, oversaturated, deformed buildings, artifacts, unrealistic perspective">
+              </div>
+              <div class="ai-setting-row" id="row-api-key" style="display: none;">
+                <label id="lbl-ai-key">API Key:</label>
+                <input type="password" id="ai-api-key" class="ai-input" placeholder="Enter provider API key...">
+              </div>
+              <div class="ai-setting-row">
+                <label id="lbl-ai-endpoint">Endpoint URL (Optional):</label>
+                <input type="text" id="ai-endpoint-url" class="ai-input" placeholder="https://image.pollinations.ai (Flux - Free)">
+              </div>
+              <div class="ai-setting-row">
+                <label id="lbl-ai-strength">Denoising Strength: <span id="lbl-strength-val">0.60</span></label>
+                <input type="range" id="rng-ai-strength" min="0.20" max="0.85" step="0.05" value="0.60" class="sun-slider">
+              </div>
+              <div class="ai-action-buttons" style="margin-top: 4px;">
+                <button type="button" class="btn-secondary-action" id="btn-export-external-ai" style="width: 100%;">
+                  📋 <span id="lbl-btn-export-ai">Copy Prompt + Save PNG</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="rm-footer-actions">
+            <button type="button" class="btn-cta" id="btn-download-render">
+              💾 <span id="lbl-btn-download-render">Download Presentation PNG</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIAGNOSTIC HUD (Bottom-Center / Left) -->
+  <div id="diag-hud">
+    <div class="diag-item">FPS: <span id="diag-fps">60</span></div>
+    <div class="diag-item">Draw Calls: <span id="diag-draw">--</span></div>
+    <div class="diag-item">Triangles: <span id="diag-tri">--</span></div>
+    <div class="diag-item">CRS: <span id="diag-crs">EPSG:5253</span></div>
+  </div>
+
+  <!-- Module Entry Point -->
+  <script src="scene_payload.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

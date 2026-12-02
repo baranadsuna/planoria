@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-ground="sky" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Planoria: 3D urban zoning and microclimate plugin for QGIS</title>
+<meta name="description" content="Synthesize EPSG:5253 statutory massing, Blender 5.3 urban typologies, and microclimate analytics across QGIS 3.22 to 4.99 at 60 FPS.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Planoria: 3D urban zoning and microclimate plugin for QGIS">
+<meta property="og:description" content="Synthesize EPSG:5253 statutory massing, Blender 5.3 typologies, and microclimate analytics in QGIS.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo_256.png" type="image/png">
+<meta name="theme-color" content="#ffffff">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/files/fragment.css">
+<link rel="stylesheet" href="assets/ui/terminal-run/fragment.css">
+<link rel="stylesheet" href="assets/ui/code/fragment.css">
+<link rel="stylesheet" href="assets/moments/word-highlight/moment.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<style>
+:root {
+  --p-bg: #ffffff; --p-surface: #f4f4f4; --p-ink: #111111; --p-muted: #6b6b6b;
+  --p-accent: #1a4be0; --p-accent-ink: #ffffff; --p-action: #1a4be0; --p-action-ink: #ffffff;
+  --p-inv-bg: #111111; --p-inv-surface: #1e1e1e; --p-inv-ink: #ffffff; --p-inv-muted: #9a9a9a;
+  --p-inv-accent: #ffffff; --p-inv-accent-ink: #111111; --p-inv-action: #ffffff; --p-inv-action-ink: #111111;
+  --font-display: "Geist", "Segoe UI", system-ui, sans-serif;
+  --font-text: "Geist", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+}
+#architecture .panel { --p-h: 304px; }
+#architecture .panel .frame__img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+#methodology .panel, #references .panel { --p-h: 360px; margin: 0; border-radius: var(--r-md); }
+.stage > .at-center { width: calc(100% - 48px); }
+.stage > .at-center > .ui { width: 100%; margin-inline: auto; }
+.mo-wh__text { max-width: 960px; margin: 0; }
+#statement .section-head { margin-bottom: var(--s-4); }
+.stmt-facts { margin-top: var(--s-6); padding-top: var(--s-3); }
+.stmt-title { font-size: 16px; line-height: 1.35; font-weight: 600; margin: 0 0 6px; color: var(--ink); }
+.stmt-facts p:not(.stmt-title) { font-size: 16px; line-height: 1.5; margin: 0; color: var(--ink); }
+.eq-list { display: grid; gap: 16px; align-content: start; }
+.eq-item { padding: 4px 0; }
+.eq-title { font-size: 16px; line-height: 1.35; font-weight: 600; margin: 0 0 4px; color: var(--ink); }
+.eq-item p:not(.eq-title) { font-size: 16px; line-height: 1.5; margin: 0; color: var(--ink); }
+.cite-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; align-content: start; }
+.cite-list li { padding: 4px 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; font-size: 16px; line-height: 1.35; color: var(--ink); }
+.cite-name { font-weight: 500; color: var(--ink); }
+.doi-link { color: var(--action); text-decoration: none; font-family: var(--font-mono); font-size: 13px; overflow-wrap: anywhere; }
+.doi-link:hover { text-decoration: underline; }
+.closing__cta .btn--xl { max-width: 100%; }
+@media (max-width: 1023px) {
+  #architecture .panel { --p-h: 230px; }
+  #methodology .panel, #references .panel { --p-h: 290px; }
+}
+@media (max-width: 639px) {
+  #architecture { padding-top: 168px; }
+  #architecture .panel { --p-h: 410px; }
+  #methodology .panel { --p-h: 690px; }
+  #references .panel { --p-h: 620px; }
+  #methodology .section-head { margin-bottom: 44px; }
+  .eq-list { gap: 32px; }
+  .cite-list { gap: 10px; }
+  .cite-list li { padding: 0; font-size: 15px; }
+  .cite-list .doi-link { display: inline-flex; align-items: center; min-height: 44px; padding-block: 4px; }
+  .closing__cta .btn--xl { padding-inline: 18px; font-size: 16px; }
+}
+@media (max-width: 374px) {
+  .nav__bar { gap: 4px; }
+  .nav__logo { font-size: 16px; gap: 6px; }
+  .nav:not(.is-open) .nav__actions .btn { padding-inline: 8px; font-size: 12px; height: 32px; letter-spacing: -0.01em; }
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+</head>
+<body>
+<!-- type: software
+     deal: hero split, nav nav-split, close close-type, footer footer-columns, rhythm space, buttons solid, mark stack
+     moments: word-highlight (#statement) -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Planoria</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#architecture">3D workflow</a></div>
+      <div class="nav__item"><a class="nav__link" href="#statement">Zero hallucination</a></div>
+      <div class="nav__item"><a class="nav__link" href="#methodology">Zoning equations</a></div>
+      <div class="nav__item"><a class="nav__link" href="#references">Academic DOIs</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://github.com/baranadsuna/planoria" target="_blank" rel="noopener">Download QGIS plugin</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text grid hero-split">
+        <div class="hero-copy span-6">
+          <p class="hero-notice">Release 2.3.1 for QGIS 3.22 to 4.99 in EPSG:5253</p>
+          <h1 id="hero-h">3D urban zoning and microclimate plugin for QGIS</h1>
+          <p class="t-lead">Synthesize statutory MPYY GeoPackages, 22 Blender 5.3.0 architectural &amp; botanical GLB assets, and microclimate analytics in EPSG:5253 at 60 FPS.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="https://github.com/baranadsuna/planoria" target="_blank" rel="noopener">Download QGIS plugin<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <a class="btn btn--secondary" href="#methodology">Inspect zoning equations</a>
+          </div>
+          <dl class="hero-facts">
+            <div><dt>Blender assets</dt><dd>22 GLB models</dd></div>
+            <div><dt>Build benchmark</dt><dd>2.70 s / 490 lots</dd></div>
+            <div><dt>Metric CRS</dt><dd>EPSG:5253</dd></div>
+          </dl>
+        </div>
+        <div class="hero-visual frame frame--photo span-6 start-7">
+          <img class="frame__img" src="assets/web3d_preview.png" alt="Planoria 3D WebGL viewport showing Blender buildings, trees, and analytical controls" width="1440" height="909" fetchpriority="high">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="architecture" style="--hm: 2" aria-labelledby="arch-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="arch-h">3D workflow in QGIS</h2>
+        <p class="t-lead">Configure statutory GeoPackage layers inside Qt5 or Qt6 and stream instanced Blender GLB massing into the interactive 3D studio.</p>
+      </div>
+      <div class="grid">
+        <article class="card span-6">
+          <h3>Configure QGIS dock layers and setbacks</h3>
+          <p>Auto-detect MPYY parcel boundaries, existing footprints, road centerlines, and elevation rasters in EPSG:5253 with one-click validation.</p>
+          <div class="panel">
+            <img class="frame__img" src="assets/gui_dock_en.png" alt="Planoria QGIS dock widget displaying layer selectors and 3D build controls" width="600" height="820" loading="lazy">
+          </div>
+        </article>
+        <article class="card span-6">
+          <h3>Stream 22 Blender architectural GLB assets</h3>
+          <p>Render residential blocks, mosques, schools, clinics, halls, and NPC avatars with Blender 5.3.0 GLB assets across 392 buildings.</p>
+          <div class="panel">
+            <div class="stage">
+              <div class="at-center" style="max-width: 390px">
+                <div class="ui ui-files" data-ui="files" data-reading="Streaming {n} of {total}">
+                  <div class="ui-files__status"><span class="ui-dot"></span><span data-files-status>4 inputs staged</span></div>
+                  <ul class="ui-files__grid">
+                    <li class="ui-file is-done">
+                      <span class="ui-file__icon"><svg class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.25 2.75h8L18.75 7.25v14H6.25z"/><path d="M14 2.75v4.75h4.75M9 12.5h6.5M9 15.5h6.5"/></svg></span>
+                      <span class="ui-file__name">MPYY_Parsel.gpkg</span>
+                      <span class="ui-file__kind">EPSG:5253</span>
+                      <span class="ui-file__bar"><i></i></span>
+                      <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </li>
+                    <li class="ui-file is-done">
+                      <span class="ui-file__icon"><svg class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.25 2.75h8L18.75 7.25v14H6.25z"/><path d="M14 2.75v4.75h4.75M9 12.5h6.5M9 15.5h6.5"/></svg></span>
+                      <span class="ui-file__name">Yol_Aglari.gpkg</span>
+                      <span class="ui-file__kind">Width + axis</span>
+                      <span class="ui-file__bar"><i></i></span>
+                      <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </li>
+                    <li class="ui-file is-done">
+                      <span class="ui-file__icon"><svg class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.25 2.75h8L18.75 7.25v14H6.25z"/><path d="M14 2.75v4.75h4.75M9 12.5h6.5M9 15.5h6.5"/></svg></span>
+                      <span class="ui-file__name">DEM_Turef30.tif</span>
+                      <span class="ui-file__kind">GeoTIFF</span>
+                      <span class="ui-file__bar"><i></i></span>
+                      <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </li>
+                    <li class="ui-file is-done">
+                      <span class="ui-file__icon"><svg class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.25 2.75h8L18.75 7.25v14H6.25z"/><path d="M14 2.75v4.75h4.75M9 12.5h6.5M9 15.5h6.5"/></svg></span>
+                      <span class="ui-file__name">Blender_Pack.glb</span>
+                      <span class="ui-file__kind">22 models</span>
+                      <span class="ui-file__bar"><i></i></span>
+                      <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="statement" data-moment="word-highlight" style="--h: 1; --hm: 1" aria-labelledby="stmt-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="stmt-h">Planoria zero hallucination architecture</h2>
+      </div>
+      <div>
+        <p class="mo-wh__text">Every envelope, height cap, and thermal score in <strong>Planoria</strong> computes directly from real <strong>EPSG:5253</strong> layers with zero infill.</p>
+      </div>
+      <div class="grid stmt-facts">
+        <div class="span-4">
+          <p class="stmt-title">EPSG:5253 metric fidelity</p>
+          <p>All distance buffers, parcel setbacks, and floor areas compute in TUREF / TM30 meters rather than geographic degrees.</p>
+        </div>
+        <div class="span-4">
+          <p class="stmt-title">Qt5 and Qt6 parity</p>
+          <p>Scoped PyQt shims and Clean Packager checks ensure identical plugin execution across QGIS 3.44 LTR and QGIS 4.x builds.</p>
+        </div>
+        <div class="span-4">
+          <p class="stmt-title">Interactive 3D avatar views</p>
+          <p>Switch between orbit drone, pedestrian walk, and cyclist camera views over terrain-anchored stone plinths and roads.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="methodology" style="--hm: 2" aria-labelledby="meth-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="meth-h">Zoning equations in EPSG:5253</h2>
+        <p class="t-lead">Every parcel calculation enforces statutory PAİY ratios and reproducible urban climate indices before rendering 3D massing.</p>
+      </div>
+      <div class="grid">
+        <div class="span-6 eq-list">
+          <div class="eq-item">
+            <p class="eq-title">Planoria TAKS and KAKS ratios</p>
+            <p>Footprint coverage and floor area follow $\text{TAKS} = A_f / A_p$ and $\text{KAKS} = (A_f \cdot N) / A_p$ inside setback rings.</p>
+          </div>
+          <div class="eq-item">
+            <p class="eq-title">PAİY zoning road height caps</p>
+            <p>When floor attributes are absent, street width $W$ caps heights at $H_{\max} \in \{6.5, 12.5, 18.5, 24.5\}\text{ m}$.</p>
+          </div>
+          <div class="eq-item">
+            <p class="eq-title">Urban Heat Island risk score</p>
+            <p>Block thermal risk evaluates $\text{UHI} = 40(1-\text{SVF}) + 35\,\text{TAKS} + 25\min(1, d_p / 250)$ against park distance.</p>
+          </div>
+          <div class="eq-item">
+            <p class="eq-title">Urban wind and green standard</p>
+            <p>Ventilation checks compute $\lambda_f = A_{\text{front}} / A_p$ beside the MPYY norm $G_{\text{cap}} = A_g / P \ge 10\text{ m}^2$.</p>
+          </div>
+        </div>
+        <div class="span-6 start-7">
+          <div class="panel">
+            <div class="stage">
+              <div class="at-center" style="max-width: 440px">
+                <div class="ui ui-panel ui-term" data-ui="terminal-run">
+                  <div class="ui-term__head">
+                    <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="ui-term__title">planoria/verify</span>
+                    <span class="ui-meta">pyqgis</span>
+                    <span class="ui-spacer"></span>
+                    <span class="ui-chip ui-chip--plain ui-term__branch">v2.3.1</span>
+                  </div>
+                  <div class="ui-term__screen" data-term-screen>
+                    <div class="ui-term__track" data-term-track>
+                      <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/planoria</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>qgis verify</span></div>
+                      <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>4 of 4 suites</span></div>
+                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">qt6_scan.py</span><span class="ui-term__n">Qt6 clean</span><span class="ui-term__t">180ms</span></div>
+                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">epsg5253.py</span><span class="ui-term__n">TM30 pass</span><span class="ui-term__t">240ms</span></div>
+                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">dock_ui.py</span><span class="ui-term__n">GUI pass</span><span class="ui-term__t">490ms</span></div>
+                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">planoria_e2e.py</span><span class="ui-term__n">490 lots</span><span class="ui-term__t">2.70s</span></div>
+                      <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Passed</b><span class="ui-term__dim">in 3.61s</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="references" style="--hm: 2" aria-labelledby="ref-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="ref-h">Academic DOIs for Planoria</h2>
+        <p class="t-lead">Every procedural zoning rule and microclimate metric cites a Crossref-verified peer-reviewed paper without synthetic references.</p>
+      </div>
+      <div class="grid">
+        <ul class="cite-list span-6">
+          <li><span class="cite-name">Parish &amp; Müller (2001): Procedural cities</span><a class="doi-link" href="https://doi.org/10.1145/383259.383292" target="_blank" rel="noopener">10.1145/383259.383292</a></li>
+          <li><span class="cite-name">Müller et al. (2006): Procedural buildings</span><a class="doi-link" href="https://doi.org/10.1145/1141911.1141931" target="_blank" rel="noopener">10.1145/1141911.1141931</a></li>
+          <li><span class="cite-name">Kelly &amp; Wonka (2008): Architectural extrusions</span><a class="doi-link" href="https://doi.org/10.1007/978-3-540-87395-2_2" target="_blank" rel="noopener">10.1007/978-3-540-87395-2_2</a></li>
+          <li><span class="cite-name">Biljecki et al. (2015): 3D city models</span><a class="doi-link" href="https://doi.org/10.3390/ijgi4042842" target="_blank" rel="noopener">10.3390/ijgi4042842</a></li>
+          <li><span class="cite-name">Brasebin et al. (2016): Planning regulation</span><a class="doi-link" href="https://doi.org/10.1016/j.compenvurbsys.2016.04.005" target="_blank" rel="noopener">10.1016/j.compenvurbsys.2016.04.005</a></li>
+          <li><span class="cite-name">Virtanen et al. (2017): Public engagement</span><a class="doi-link" href="https://doi.org/10.1016/j.compenvurbsys.2017.01.001" target="_blank" rel="noopener">10.1016/j.compenvurbsys.2017.01.001</a></li>
+          <li><span class="cite-name">Stewart &amp; Oke (2012): Local climate zones</span><a class="doi-link" href="https://doi.org/10.1175/BAMS-D-11-00019.1" target="_blank" rel="noopener">10.1175/BAMS-D-11-00019.1</a></li>
+          <li><span class="cite-name">Oke (1982): Urban heat island basis</span><a class="doi-link" href="https://doi.org/10.1002/qj.49710845502" target="_blank" rel="noopener">10.1002/qj.49710845502</a></li>
+        </ul>
+        <div class="span-6 start-7">
+          <div class="panel">
+            <div class="stage">
+              <div class="at-center" style="max-width: 440px">
+                <div class="ui ui-panel ui-code" data-ui="code">
+                  <div class="ui-code__tabs">
+                    <span class="ui-code__tab is-on"><i class="ui-code__lang">PY</i>doi_check.py</span>
+                    <span class="ui-spacer"></span>
+                    <span class="ui-chip ui-chip--plain ui-code__chip" data-code-chip>8 DOIs</span>
+                  </div>
+                  <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="1"><span class="k">def</span> <span class="f">verify_doi</span>(doi):</span>
+<span class="ui-code__ln" data-n="2">  res = get_doi(doi)</span>
+<span class="ui-code__ln" data-n="3" data-note="Every citation must return HTTP 200.">  <span class="k">if</span> res.code != <span class="n">200</span>: <span class="k">raise</span></span>
+<span class="ui-code__ln is-mark" data-n="4">  <span class="k">assert</span> crs == <span class="n">"EPSG:5253"</span></span>
+<span class="ui-code__ln" data-n="5">  <span class="k">return</span> res.title</span></code></pre>
+                  <div class="ui-code__hint" data-code-hint><span class="ui-dot"></span><span data-code-text>8 academic DOIs resolved cleanly.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="download" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Download QGIS plugin</h2>
+        <p>Install Planoria v2.3.1 for QGIS 3.22 to 4.99 under GNU GPL v3.0 or later.</p>
+      </div>
+      <a class="btn btn--primary btn--xl" href="https://github.com/baranadsuna/planoria" target="_blank" rel="noopener">Download QGIS plugin<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Planoria</a>
+          <p class="footer__lede">3D urban morphology, Blender GLB architecture, and microclimate studio for QGIS.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Workflow</h3><ul><li><a href="#architecture">3D workflow</a></li><li><a href="#statement">Zero hallucination</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Science</h3><ul><li><a href="#methodology">Zoning equations</a></li><li><a href="#references">Academic DOIs</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Project</h3><ul><li><a href="METHODOLOGY.md">Methodology</a></li><li><a href="https://github.com/baranadsuna/planoria" target="_blank" rel="noopener">GitHub source</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Baran Adsuna · Dokuz Eylül University</span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/moments/moments.js"></script>
+</body>
+</html>

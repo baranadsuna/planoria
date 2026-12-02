@@ -1,0 +1,24 @@
+[general]
+name=Planoria
+qgisMinimumVersion=3.22
+qgisMaximumVersion=4.99
+supportsQt6=True
+version=2.3.1
+description=3D Urban & Microclimate Web Studio for QGIS. Synthesizes parametric 3D zoning massing, PAIY setbacks, real OSM buildings, satellite roof textures, road networks, microclimate UHI & wind analysis, solar/UTCI screening, 3D measurement ruler, flood simulation plane, CityJSON 1.1 export, bidirectional QGIS GeoPackage layers, and interactive 60+ FPS WebGL studio directly from Turkish MPYY GeoPackages and rasters.
+about=Planoria is a clean-room architectural, urban morphological, and microclimate planning studio for QGIS 3 and 4. It synthesizes statutory 3D urban form from spatial plans (MPYY / PAIY), extracts real building footprints, performs microclimate wind and UHI analysis, computes solar exposure and UTCI comfort screening, provides interactive 3D measurement and flood plane simulation, computes real-time urban feasibility KPIs, operates in EPSG:5253, and exports to CityJSON 1.1, glTF 2.0 (GLB), OBJ, CSV, styled QGIS GeoPackages, and standalone WebGL.
+category=Vector
+tags=3d, urban planning, zoning, master plan, mpyy, microclimate, uhi, wind, solar, utci, feasibility, architecture, gltf, cityjson, cityengine, webgl
+author=Baran Adsuna
+email=baran.adsuna@ogr.deu.edu.tr
+repository=https://github.com/baranadsuna/planoria
+tracker=https://github.com/baranadsuna/planoria/issues
+homepage=https://baranadsuna.github.io/planoria/
+license=GPL-3.0-or-later
+icon=icon.png
+experimental=False
+deprecated=False
+changelog=v2.3.1: Wired Blender 5.3.0 GLB 2.0 assets directly into AvatarController (avatar_male, bicycle) and AvatarLocalLifeManager (22 male/female NPCs and 12 road vehicles) via upgradeWithGlbAssets() after asset preloading; fixed red terracotta tile texture bleeding onto residential balconies, cornices, and parapets by routing them to untextured arch_trim batch; expanded street tree generation to urban roads >= 7m wide.
+  v2.3.0: Eliminated DEM terrain clipping and z-fighting on large parks and roads via 10-level centroid-aware adaptive subdivision and -0.14m DEM base clearance; fixed non-convex balcony and parapet self-intersection; rebuilt all 22 GLB 2.0 assets from scratch in Blender 5.3.0.
+  v2.2.0: Zero-CDN GLB 2.0 binary parser loading 18 Blender 5.3.0 assets offline; non-blocking parallel asset preloader with 3500ms timeout; fixed 85 pct splash loading hang with robust try-finally pipeline and non-fatal post-stages; fixed stack overflow in computeEffectiveBounds for large scenes (>65k vertices); model/gltf-binary MIME support in local studio server; full offline asset bundle export.
+  v2.1.0: 1-click zero-API-key AI photorealistic render with offline studio fallback; smooth matte concrete sidewalks and asphalt without UV seams; animated GLSL FBM sky clouds; procedural facade bump/roughness maps with 3D balconies, cornices, parapets, and rooftop chimneys; Turkish Otopark Yonetmeligi landscaped parking lots (5.0x2.5m stalls, 6.5m aisles, curbed green islands, 4 pct accessible stalls); 14,000 tree cap with abundant shrubs and median greenery; fallback road centerline synthesis; visible Avatar-mode sidewalk NPCs and road vehicles with anti-stuck controls.
+  v2.0.0: High-Class Swiss Architectural Studio release with Camera and AI Render Studio, 3-tier graphics engine (Fast/Balanced/Ultra WebGL), dynamic Day/Golden/Night atmosphere, DEM terrain color baking, grand architectural typologies, multi-type traffic, and Swiss studio dock UI.
